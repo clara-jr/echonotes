@@ -37,7 +37,10 @@ const base = import.meta.env.BASE_URL;
       <div class="fade-in">
         <p class="stamp mb-6 w-fit" data-i18n="heroEyebrow"></p>
         <h1 class="font-display text-[clamp(2.7rem,7vw,5.1rem)] font-semibold leading-[0.99] tracking-[-0.04em]">
-          <span data-i18n="heroTitlePrefix"></span>
+          <span class="flex flex-wrap items-baseline gap-x-[0.22em]">
+            <span data-i18n="heroTitleLine"></span>
+            <span class="whitespace-nowrap" data-i18n="heroTitlePrefix"></span>
+          </span>
           <span class="relative mt-2 block w-fit text-clay">
             <span data-i18n="heroTitleAccent"></span>
             <svg class="absolute -bottom-3 left-0 w-full" height="12" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">

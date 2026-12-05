@@ -42,6 +42,7 @@ export type Strings = {
   languageLabel: string;
   logoAlt: string;
   heroEyebrow: string;
+  heroTitleLine: string;
   heroTitlePrefix: string;
   heroTitleAccent: string;
   heroBody: string;
@@ -105,7 +106,8 @@ export const strings: Record<Lang, Strings> = {
     languageLabel: "Idioma",
     logoAlt: "Cápsula musical Echonotes",
     heroEyebrow: "Cápsulas musicales para compartir",
-    heroTitlePrefix: "Una canción nunca es solo",
+    heroTitleLine: "Una canción",
+    heroTitlePrefix: "nunca es solo",
     heroTitleAccent: "un archivo",
     heroBody: "Es el momento en que te acordaste de alguien. Pega los enlaces, escribe la dedicatoria y comparte una tarjeta que suena.",
     howTitle: "Cómo funciona",
@@ -166,7 +168,8 @@ export const strings: Record<Lang, Strings> = {
     languageLabel: "Idioma",
     logoAlt: "Càpsula musical Echonotes",
     heroEyebrow: "Càpsules musicals per compartir",
-    heroTitlePrefix: "Una cançó mai és només",
+    heroTitleLine: "Una cançó",
+    heroTitlePrefix: "mai és només",
     heroTitleAccent: "un fitxer",
     heroBody: "És el moment en què te'n vas recordar d'algú. Enganxa els enllaços, escriu la dedicatòria i comparteix una targeta que sona.",
     howTitle: "Com funciona",
@@ -227,7 +230,8 @@ export const strings: Record<Lang, Strings> = {
     languageLabel: "Language",
     logoAlt: "Echonotes music capsule",
     heroEyebrow: "Music capsules worth sharing",
-    heroTitlePrefix: "A song is never just",
+    heroTitleLine: "A song is",
+    heroTitlePrefix: "never just",
     heroTitleAccent: "a file",
     heroBody: "It is the moment you thought of someone. Paste the links, write the dedication and share a card that plays.",
     howTitle: "How it works",
@@ -288,7 +292,8 @@ export const strings: Record<Lang, Strings> = {
     languageLabel: "Sprache",
     logoAlt: "Echonotes-Musikkapsel",
     heroEyebrow: "Musikkapseln zum Teilen",
-    heroTitlePrefix: "Ein Lied ist nie nur",
+    heroTitleLine: "Ein Lied ist",
+    heroTitlePrefix: "nie nur",
     heroTitleAccent: "eine Datei",
     heroBody: "Es ist der Moment, in dem du an jemanden gedacht hast. Füge die Links ein, schreibe die Widmung und teile eine Karte, die klingt.",
     howTitle: "So funktioniert es",
