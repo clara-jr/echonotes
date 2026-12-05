@@ -64,8 +64,8 @@
     radial-gradient(ellipse 900px 500px at 8% -5%, #f3dcc9 0%, transparent 70%),
     linear-gradient(180deg, var(--color-paper) 0%, #f2eadf 100%);
 }
-html[data-boot="off"] .boot-loader,
 html[data-boot="ready"] .boot-loader { display: none; }
+html[data-boot="loading"] body > :not(.boot-loader) { visibility: hidden; }
 .boot-loader__inner {
   display: flex;
   flex-direction: column;
@@ -296,6 +296,7 @@ textarea.field-input {
   color: #4e433c;
   line-height: 1.7;
   font-size: 0.98rem;
+  white-space: pre-line;
 }
 .dedication-note[data-placement="inline"] { margin-top: 1.25rem; }
 @media (min-width: 640px) {
@@ -358,13 +359,15 @@ textarea.field-input {
 .lang-picker {
   position: relative;
   flex: none;
+  translate: 0 0.6325rem;
 }
 .lang-trigger {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
-  min-height: 44px;
-  padding: 0.5rem 0.8rem 0.5rem 1rem;
+  width: 4.5rem;
+  padding: 0.35rem 0.75rem;
   font-size: 0.84rem;
   font-weight: 600;
   color: #5a5049;
@@ -422,13 +425,10 @@ textarea.field-input {
   color: var(--color-clay-deep);
   font-weight: 600;
 }
-.lang-check {
-  width: 0.9rem;
-  height: 0.9rem;
-  opacity: 0;
-}
-.lang-option[aria-selected="true"] .lang-check {
-  opacity: 1;
+.lang-code {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+  opacity: 0.7;
 }
 @keyframes lang-menu-in {
   from { opacity: 0; transform: translateY(-4px); }

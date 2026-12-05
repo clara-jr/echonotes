@@ -1,22 +1,25 @@
 ---
 import "../styles/global.css";
+import { languages, strings, type Lang } from "../i18n";
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
 }
 
-const { title = "Echonotes", description = "Crea una cápsula musical para compartir una canción con dedicatoria." } = Astro.props;
+const { lang = "es", title = strings[lang].pageTitle, description = strings[lang].pageDescription } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#f6f1e8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" href={`${base}/logo.png`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,20 +28,20 @@ const { title = "Echonotes", description = "Crea una cápsula musical para compa
     />
     <title>{title}</title>
     <script is:inline>
-      (() => {
-        const keys = ["audio", "mp3", "src", "image", "img", "cover", "title", "author", "artist", "dedication", "message", "dedicatoria"];
-        const params = new URLSearchParams(window.location.search);
-        const hasCapsuleData = keys.some((key) => params.get(key)?.trim());
-        document.documentElement.dataset.boot = hasCapsuleData ? "loading" : "off";
-      })();
+      document.documentElement.dataset.boot = "loading";
     </script>
-    <noscript><style>.boot-loader{display:none!important}</style></noscript>
   </head>
   <body class="page-bg text-ink">
-    <a class="skip-link" href="#main-content" id="skip-link">Saltar al contenido</a>
+    <noscript>
+      <style>body > :not(noscript){display:none!important}</style>
+      <main class="mx-auto max-w-xl space-y-3 px-5 py-10">
+        {languages.map((language) => <p lang={language}>{strings[language].noJavaScript}</p>)}
+      </main>
+    </noscript>
+    <a class="skip-link" href="#main-content" id="skip-link">{strings[lang].skipLink}</a>
     <div class="boot-loader" aria-hidden="true">
       <div class="boot-loader__inner">
-        <img class="boot-loader__logo" src="/logo.svg" alt="" width="74" height="53" />
+        <img class="boot-loader__logo" src={`${base}/logo.png`} alt="" width="1056" height="760" />
       </div>
     </div>
     <slot />

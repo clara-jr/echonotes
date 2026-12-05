@@ -1,29 +1,31 @@
 ---
 import Base from "../layouts/Base.astro";
-import { languages, languageNames, strings } from "../i18n";
+import { languages, languageNames } from "../i18n";
+const base = import.meta.env.BASE_URL;
 ---
-<Base title={strings.es.pageTitle} description={strings.es.pageDescription}>
-  <header id="site-header" class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 pt-5 sm:px-8 lg:px-12">
-    <a href="/" class="inline-flex items-end gap-3 rounded-lg" aria-label="Echonotes">
-      <img class="h-11 w-auto shrink-0" src="/logo.svg" alt="" aria-hidden="true" width="61" height="44" />
-      <span class="pb-px font-display text-xl font-semibold leading-none tracking-tight sm:text-[1.35rem]" data-i18n="brand">Echonotes</span>
+<Base>
+  <header id="site-header" class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 pt-5 max-[290px]:gap-1 max-[255px]:flex-wrap sm:px-8 lg:px-12">
+    <a href={`${base}/`} class="inline-flex min-w-0 max-w-full items-end gap-3 rounded-lg" data-i18n-aria="brand">
+      <img class="h-auto w-auto min-w-0 max-h-11 [@media(max-width:327px)]:hidden" src={`${base}/logo.png`} alt="" aria-hidden="true" width="1056" height="760" />
+      <span class="flex h-11 w-[7.71rem] shrink-0 translate-y-[19.5%] items-center">
+        <img class="h-auto w-full" src={`${base}/echonotes.png`} alt="" aria-hidden="true" width="2030" height="370" />
+      </span>
     </a>
 
-    <div class="lang-picker" id="lang-picker">
-      <label class="visually-hidden" id="lang-label" data-i18n="languageLabel">Idioma</label>
-      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-controls="lang-menu" aria-expanded="false" aria-labelledby="lang-label lang-current">
-        <span class="lang-current" id="lang-current">Español</span>
+    <div class="lang-picker ml-auto" id="lang-picker">
+      <label class="visually-hidden" id="lang-label" data-i18n="languageLabel"></label>
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-controls="lang-menu" aria-expanded="false" aria-labelledby="lang-label lang-current-name">
+        <span class="lang-current" id="lang-current" aria-hidden="true"></span>
+        <span class="visually-hidden" id="lang-current-name"></span>
         <svg class="lang-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
       <ul class="lang-menu" id="lang-menu" role="listbox" aria-labelledby="lang-label" hidden>
         {languages.map((lang) => (
-          <li class="lang-option" role="option" data-lang={lang} aria-selected={lang === "es"} tabindex="-1">
+          <li class="lang-option" role="option" data-lang={lang} aria-selected="false" tabindex="-1">
             <span>{languageNames[lang]}</span>
-            <svg class="lang-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <span class="lang-code" aria-hidden="true">{lang.toUpperCase()}</span>
           </li>
         ))}
       </ul>
@@ -33,36 +35,34 @@ import { languages, languageNames, strings } from "../i18n";
   <main id="main-content" class="relative z-0 mx-auto w-full max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:px-12 lg:pb-24">
     <section id="landing-view" class="pt-2 grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16 xl:gap-24">
       <div class="fade-in">
-        <p class="stamp mb-6 w-fit" data-i18n="heroEyebrow">Cápsulas musicales para compartir</p>
+        <p class="stamp mb-6 w-fit" data-i18n="heroEyebrow"></p>
         <h1 class="font-display text-[clamp(2.7rem,7vw,5.1rem)] font-semibold leading-[0.99] tracking-[-0.04em]">
-          <span data-i18n="heroTitlePrefix">Una canción nunca es solo</span>
+          <span data-i18n="heroTitlePrefix"></span>
           <span class="relative mt-2 block w-fit text-clay">
-            <span data-i18n="heroTitleAccent">un archivo</span>
+            <span data-i18n="heroTitleAccent"></span>
             <svg class="absolute -bottom-3 left-0 w-full" height="12" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
               <path d="M2 8.5C64 3.4 151 2.2 298 6.4" fill="none" stroke="#c85d45" stroke-width="2.5" stroke-linecap="round" opacity=".55" />
             </svg>
           </span>
         </h1>
-        <p class="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-lg" data-i18n="heroBody">
-          Es el momento en que te acordaste de alguien. Pega los enlaces, escribe la dedicatoria y comparte una tarjeta que suena.
-        </p>
+        <p class="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-lg" data-i18n="heroBody"></p>
 
         <hr class="divider-line my-9" />
 
-        <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-i18n="howTitle">Cómo funciona</h2>
-        <p class="mt-2 text-sm text-muted sm:text-base" data-i18n="howBody">Rellena el formulario, crea la tarjeta y copia el enlace para compartir.</p>
+        <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-i18n="howTitle"></h2>
+        <p class="mt-2 text-sm text-muted sm:text-base" data-i18n="howBody"></p>
         <ol class="mt-6 space-y-4">
           <li class="flex items-start gap-4">
             <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d4c3b1] bg-[#f9f1e7] font-display text-sm font-semibold text-clay">1</span>
-            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepOne">Pega el enlace de tu audio</span>
+            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepOne"></span>
           </li>
           <li class="flex items-start gap-4">
             <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d4c3b1] bg-[#f9f1e7] font-display text-sm font-semibold text-clay">2</span>
-            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepTwo">Añade portada, título y autor</span>
+            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepTwo"></span>
           </li>
           <li class="flex items-start gap-4">
             <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d4c3b1] bg-[#f9f1e7] font-display text-sm font-semibold text-clay">3</span>
-            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepThree">Escribe la dedicatoria y comparte</span>
+            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepThree"></span>
           </li>
         </ol>
       </div>
@@ -71,46 +71,47 @@ import { languages, languageNames, strings } from "../i18n";
         <div id="form-slot-landing">
           <form id="capsule-form" aria-labelledby="form-title" novalidate>
             <div class="mb-6">
-              <h2 class="font-display text-[1.8rem] font-semibold tracking-tight sm:text-[2rem]" id="form-title" data-i18n="formTitle">Crea tu cápsula</h2>
-              <p class="mt-1.5 text-sm leading-relaxed text-muted" data-i18n="formIntro">Puedes dejar en blanco lo que no tengas: la tarjeta se adapta.</p>
+              <h2 class="font-display text-[1.8rem] font-semibold tracking-tight sm:text-[2rem]" id="form-title" data-i18n="formTitle"></h2>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted" data-i18n="formIntro"></p>
+              <p class="status-msg error" id="capsule-error" role="alert" data-i18n="errorCapsule" hidden></p>
             </div>
 
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
                 <label class="field-label" for="audio">
-                  <span data-i18n="labelAudio">Enlace de la canción</span><span class="ml-0.5 text-clay" aria-hidden="true">*</span>
+                  <span data-i18n="labelAudio"></span><span class="ml-0.5 text-clay" aria-hidden="true">*</span>
                 </label>
-                <span class="field-hint" id="audio-hint" data-i18n="hintAudio">Enlace directo a un audio.</span>
-                <input class="field-input mt-2" type="url" id="audio" name="audio" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://ejemplo.com/mi-audio" aria-describedby="audio-hint" aria-invalid="false" required data-error="audio-error" data-i18n-ph="placeholderAudio" />
+                <span class="field-hint" id="audio-hint" data-i18n="hintAudio"></span>
+                <input class="field-input mt-2" type="url" id="audio" name="audio" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="audio-hint" aria-invalid="false" required data-error="audio-error" data-i18n-ph="placeholderAudio" />
                 <span class="field-error" id="audio-error"></span>
               </div>
               <div>
-                <label class="field-label" for="image" data-i18n="labelImage">Enlace a la portada</label>
-                <span class="field-hint" id="image-hint" data-i18n="hintImage">Enlace directo a una imagen.</span>
-                <input class="field-input mt-2" type="url" id="image" name="image" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://ejemplo.com/portada.jpg" aria-describedby="image-hint" aria-invalid="false" data-error="image-error" data-i18n-ph="placeholderImage" />
+                <label class="field-label" for="image" data-i18n="labelImage"></label>
+                <span class="field-hint" id="image-hint" data-i18n="hintImage"></span>
+                <input class="field-input mt-2" type="url" id="image" name="image" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="image-hint" aria-invalid="false" data-error="image-error" data-i18n-ph="placeholderImage" />
                 <span class="field-error" id="image-error"></span>
               </div>
               <div>
-                <label class="field-label" for="title" data-i18n="labelTitle">Título de la canción</label>
-                <span class="field-hint" id="title-hint" data-i18n="hintTitle">Aparecerá destacado en la tarjeta.</span>
-                <input class="field-input mt-2" type="text" id="title" name="title" maxlength="120" placeholder="Nombre de la canción" aria-describedby="title-hint" data-i18n-ph="placeholderTitle" />
+                <label class="field-label" for="title" data-i18n="labelTitle"></label>
+                <span class="field-hint" id="title-hint" data-i18n="hintTitle"></span>
+                <input class="field-input mt-2" type="text" id="title" name="title" maxlength="120" aria-describedby="title-hint" data-i18n-ph="placeholderTitle" />
               </div>
               <div>
-                <label class="field-label" for="author" data-i18n="labelAuthor">Autor o artista</label>
-                <span class="field-hint" id="author-hint" data-i18n="hintAuthor">La persona o grupo que la interpreta.</span>
-                <input class="field-input mt-2" type="text" id="author" name="author" maxlength="120" placeholder="Nombre del artista" aria-describedby="author-hint" data-i18n-ph="placeholderAuthor" />
+                <label class="field-label" for="author" data-i18n="labelAuthor"></label>
+                <span class="field-hint" id="author-hint" data-i18n="hintAuthor"></span>
+                <input class="field-input mt-2" type="text" id="author" name="author" maxlength="120" aria-describedby="author-hint" data-i18n-ph="placeholderAuthor" />
               </div>
               <div class="sm:col-span-2">
-                <label class="field-label" for="dedication" data-i18n="labelDedication">Dedicatoria</label>
-                <span class="field-hint" id="dedication-hint" data-i18n="hintDedication">Unas palabras para quien va a escucharla.</span>
-                <textarea class="field-input mt-2" id="dedication" name="dedication" maxlength="1800" placeholder="Para ti, porque..." aria-describedby="dedication-hint" data-i18n-ph="placeholderDedication"></textarea>
+                <label class="field-label" for="dedication" data-i18n="labelDedication"></label>
+                <span class="field-hint" id="dedication-hint" data-i18n="hintDedication"></span>
+                <textarea class="field-input mt-2" id="dedication" name="dedication" maxlength="1800" aria-describedby="dedication-hint" data-i18n-ph="placeholderDedication"></textarea>
               </div>
             </div>
 
             <div class="mt-6 flex flex-wrap items-center gap-3">
-              <button class="btn-primary" type="submit" data-requires-audio data-i18n="submit" disabled>Crear tarjeta</button>
+              <button class="btn-primary" type="submit" data-requires-audio data-i18n="submit" disabled></button>
               <span class="relative inline-flex items-center">
-                <button class="btn-secondary copy-button" type="button" id="copy-button" command="--copy" commandfor="share-url" data-requires-audio data-i18n="copy" disabled>Copiar enlace</button>
+                <button class="btn-secondary copy-button" type="button" id="copy-button" command="--copy" commandfor="share-url" data-requires-audio data-i18n="copy" disabled></button>
                 <span class="copy-tip" id="copy-tip" role="status"></span>
               </span>
             </div>
@@ -118,7 +119,7 @@ import { languages, languageNames, strings } from "../i18n";
           </form>
         </div>
 
-        <div class="preview-label mt-5" data-i18n="previewLabel">Vista previa</div>
+        <div class="preview-label mt-5" data-i18n="previewLabel"></div>
         <div class="flex h-40 gap-4 overflow-hidden rounded-xl border border-[#e4d9cc] bg-[#f9f2ea] p-4" id="preview-panel">
           <div class="cover-frame h-20 w-20 shrink-0 rounded-lg" data-cover-slot>
             <img id="preview-cover" alt="" hidden />
@@ -127,8 +128,8 @@ import { languages, languageNames, strings } from "../i18n";
             <p class="truncate font-display text-lg font-semibold leading-tight" id="preview-title" hidden></p>
             <p class="mt-1 truncate text-xs font-medium uppercase tracking-[0.1em] text-muted" id="preview-author" hidden></p>
             <p class="mt-2 line-clamp-2 text-sm leading-snug text-muted" id="preview-dedication" hidden></p>
-            <p class="mt-2 text-xs font-semibold text-clay" id="preview-audio" hidden data-i18n="previewAudio">Canción adjunta</p>
-            <p class="text-sm italic text-muted" id="preview-empty" data-i18n="previewNoData">Tu tarjeta aparecerá aquí</p>
+            <p class="mt-2 text-xs font-semibold text-clay" id="preview-audio" hidden data-i18n="previewAudio"></p>
+            <p class="text-sm italic text-muted" id="preview-empty" data-i18n="previewNoData"></p>
           </div>
         </div>
       </div>
@@ -149,13 +150,13 @@ import { languages, languageNames, strings } from "../i18n";
 
             <div class="mt-6">
               <div class="audio-shell" id="audio-shell" hidden>
-                <p class="audio-label" data-i18n="cardPlayLabel">Reproducir canción</p>
+                <p class="audio-label" data-i18n="cardPlayLabel"></p>
                 <audio id="audio-player" controls preload="metadata"></audio>
-                <iframe class="media-embed" id="media-embed" title="Reproductor de la canción" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
-                <a class="media-source" id="media-source" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openOriginal" hidden>Abrir enlace original</a>
-                <p class="mt-2 text-xs leading-relaxed text-danger" id="card-audio-error" role="status" hidden data-i18n="cardAudioError">No se pudo cargar el audio. Comprueba el enlace.</p>
+                <iframe class="media-embed" id="media-embed" data-i18n-title="playerTitle" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+                <a class="media-source" id="media-source" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openOriginal" hidden></a>
+                <p class="mt-2 text-xs leading-relaxed text-danger" id="card-audio-error" role="status" hidden data-i18n="cardAudioError"></p>
               </div>
-              <p class="rounded-lg border border-dashed border-[#d8c9b8] bg-[#f8f0e6] p-4 text-sm text-muted" id="no-audio" hidden data-i18n="cardNoAudio">Esta cápsula no incluye audio.</p>
+              <p class="rounded-lg border border-dashed border-[#d8c9b8] bg-[#f8f0e6] p-4 text-sm text-muted" id="no-audio" hidden data-i18n="cardNoAudio"></p>
             </div>
 
             <div id="card-dedication-inline"></div>
@@ -170,14 +171,12 @@ import { languages, languageNames, strings } from "../i18n";
     </section>
   </main>
 
-  <footer id="landing-footer" class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 text-center text-xs tracking-wide text-muted sm:px-8 lg:px-12" data-i18n="footer">
-    Hecho para las canciones que se regalan.
-  </footer>
+  <footer id="landing-footer" class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 text-center text-xs tracking-wide text-muted sm:px-8 lg:px-12" data-i18n="footer"></footer>
 
   <footer id="card-footer" class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-5 pb-10 pt-2 text-center text-xs tracking-wide text-muted sm:px-8 lg:px-12" hidden>
-    <img class="h-8 w-auto" src="/logo.svg" alt="" aria-hidden="true" width="45" height="32" />
+    <img class="h-8 w-auto" src={`${base}/logo.png`} alt="" aria-hidden="true" width="1056" height="760" />
     <p>
-      <span data-i18n="footerCta">Puedes crear tu propia cápsula sonora</span>{" "}<a class="font-semibold text-clay underline decoration-[#d8a690] underline-offset-4 transition-colors hover:text-clay-deep" href="/" data-i18n="footerHere">aquí</a>.
+      <span data-i18n="footerCta"></span>{" "}<a class="font-semibold text-clay underline decoration-[#d8a690] underline-offset-4 transition-colors hover:text-clay-deep" href={`${base}/`} data-i18n="footerHere"></a>
     </p>
   </footer>
 
@@ -185,12 +184,13 @@ import { languages, languageNames, strings } from "../i18n";
 
   <dialog class="card-shell w-[min(94vw,760px)] p-5 backdrop:bg-[#2c241f]/40 sm:p-8" id="editor-dialog" aria-labelledby="editor-title">
     <div class="mb-5 flex items-center justify-between gap-4">
-      <h2 class="font-display text-2xl font-semibold tracking-tight" id="editor-title" data-i18n="editTitle">Editar cápsula</h2>
-      <button class="btn-secondary min-h-10 px-4 py-2" type="button" id="close-editor" data-i18n="close">Cerrar</button>
+      <h2 class="font-display text-2xl font-semibold tracking-tight" id="editor-title" data-i18n="editTitle"></h2>
+      <button class="btn-secondary min-h-10 px-4 py-2" type="button" id="close-editor" data-i18n="close"></button>
     </div>
     <div id="form-slot-dialog"></div>
   </dialog>
 <script>
+  import { capsuleParams, decodeCapsule, encodeCapsule, fields, shortKeys, supportsRawDeflate, supportsRawInflate, type Capsule, type Field } from "../capsule-codec";
   import {
     detectLang,
     languageNames,
@@ -200,23 +200,22 @@ import { languages, languageNames, strings } from "../i18n";
     type Strings,
   } from "../i18n";
 
-  type Field = "audio" | "image" | "title" | "author" | "dedication";
   type AudioCheckStatus = "idle" | "pending" | "valid" | "invalid";
   type Media =
     | { kind: "audio"; src: string }
     | { kind: "embed"; provider: "spotify" | "youtube" | "drive"; src: string; height?: string };
-  const fields: Field[] = ["audio", "image", "title", "author", "dedication"];
-  const urlFields: Field[] = ["audio", "image"];
+  const urlFields: readonly Field[] = ["audio", "image"];
   const aliases: Record<Field, string[]> = {
-    audio: ["mp3", "src"],
-    image: ["img", "cover"],
-    title: [],
-    author: ["artist"],
-    dedication: ["message", "dedicatoria"],
+    audio: [shortKeys.audio, "mp3", "src"],
+    image: [shortKeys.image, "img", "cover"],
+    title: [shortKeys.title],
+    author: [shortKeys.author, "artist"],
+    dedication: [shortKeys.dedication, "message", "dedicatoria"],
   };
   const canonicalKeys = [
     ...fields,
     ...Object.values(aliases).flat(),
+    "c",
     "lang",
   ];
   const MAX_URL_LENGTH = 1800;
@@ -235,14 +234,16 @@ import { languages, languageNames, strings } from "../i18n";
   const langTrigger = byId<HTMLButtonElement>("lang-trigger");
   const langMenu = byId<HTMLElement>("lang-menu");
   const langCurrent = byId<HTMLElement>("lang-current");
+  const langCurrentName = byId<HTMLElement>("lang-current-name");
   const langOptions = Array.from(langMenu.querySelectorAll<HTMLElement>("[data-lang]"));
   const shareUrl = byId<HTMLElement>("share-url");
   const formStatus = byId<HTMLElement>("form-status");
+  const capsuleError = byId<HTMLElement>("capsule-error");
   const audioPlayer = byId<HTMLAudioElement>("audio-player");
 
   let lang: Lang = "es";
   let mode: "landing" | "card" = "landing";
-  let values: Record<Field, string> = {
+  let values: Capsule = {
     audio: "",
     image: "",
     title: "",
@@ -257,6 +258,12 @@ import { languages, languageNames, strings } from "../i18n";
   let audioLoadTimer: number | undefined;
   let audioLoadProbe: HTMLAudioElement | undefined;
   let audioLoadToken = 0;
+  let invalidCapsule = false;
+  let urlPending = true;
+  let urlToken = 0;
+  let loadToken = 0;
+  const rawDeflateSupported = supportsRawDeflate();
+  if (!rawDeflateSupported) console.warn("Raw deflate is unavailable; share links will use uncompressed parameters.");
 
   const t = (key: keyof Strings): string => strings[lang][key];
 
@@ -301,11 +308,33 @@ import { languages, languageNames, strings } from "../i18n";
     return "";
   }
 
-  function readFromUrl(): void {
+  async function readFromUrl(token: number): Promise<boolean> {
     const params = new URLSearchParams(location.search);
-    for (const field of fields) values[field] = readField(params, field);
+    const nextValues: Capsule = { audio: "", image: "", title: "", author: "", dedication: "" };
+    for (const field of fields) nextValues[field] = readField(params, field);
     const fromUrl = normalizeLang(params.get("lang"));
+    let invalid = false;
+    let unsupported = false;
+    if (params.has("c")) {
+      try {
+        if (!supportsRawInflate()) {
+          unsupported = true;
+          throw new Error("Raw deflate decompression is unavailable");
+        }
+        Object.assign(nextValues, await decodeCapsule(params.get("c") ?? ""));
+      } catch (error) {
+        console.error("Could not decode capsule URL", error);
+        invalid = true;
+        for (const field of fields) nextValues[field] = "";
+      }
+    }
+    if (token !== loadToken) return false;
+    values = nextValues;
     lang = fromUrl ?? detectLang();
+    invalidCapsule = invalid;
+    capsuleError.dataset.i18n = unsupported ? "errorCompressionUnsupported" : "errorCapsule";
+    capsuleError.hidden = !invalidCapsule;
+    return true;
   }
 
   function normalizeHref(value: string): string {
@@ -430,21 +459,44 @@ import { languages, languageNames, strings } from "../i18n";
     return { kind: "audio", src: href };
   }
 
-  function buildUrl(): string {
+  async function buildUrl(snapshot: Capsule, currentLang: Lang): Promise<string> {
     const url = new URL(location.href);
     for (const key of canonicalKeys) url.searchParams.delete(key);
-    for (const field of fields) {
-      const value = values[field].trim();
-      if (value) url.searchParams.set(field, value);
+    url.searchParams.set("lang", currentLang);
+    const compact = new URL(url);
+    const params = capsuleParams(snapshot);
+    for (const [key, value] of params) url.searchParams.set(key, value);
+    if (params.toString() && rawDeflateSupported) {
+      try {
+        compact.searchParams.set("c", await encodeCapsule(snapshot));
+      } catch (error) {
+        console.error("Could not compress capsule URL", error);
+        return url.toString();
+      }
+      if (compact.toString().length < url.toString().length) return compact.toString();
     }
-    url.searchParams.set("lang", lang);
     return url.toString();
   }
 
-  function updateUrl(): void {
-    const next = buildUrl();
-    shareUrl.textContent = next;
-    if (next !== location.href) history.replaceState(null, "", next);
+  function updateUrl(writeHistory = true): void {
+    if (invalidCapsule) return;
+    const token = ++urlToken;
+    const snapshot = { ...values };
+    const currentLang = lang;
+    urlPending = true;
+    updateActionButtons();
+    void buildUrl(snapshot, currentLang).then((next) => {
+      if (token !== urlToken) return;
+      shareUrl.textContent = next;
+      urlPending = false;
+      if (writeHistory && next !== location.href) history.replaceState(null, "", next);
+      updateActionButtons();
+    }).catch((error: unknown) => {
+      if (token !== urlToken) return;
+      console.error("Could not build capsule URL", error);
+      urlPending = true;
+      updateActionButtons();
+    });
   }
 
   function linkError(el: HTMLInputElement, shown: boolean): void {
@@ -635,6 +687,7 @@ import { languages, languageNames, strings } from "../i18n";
   }
 
   function validateForm(): boolean {
+    if (urlPending) return false;
     if (isUrlTooLong()) {
       updateActionButtons();
       return false;
@@ -680,7 +733,8 @@ import { languages, languageNames, strings } from "../i18n";
   }
 
   function syncLangPicker(): void {
-    langCurrent.textContent = languageNames[lang];
+    langCurrent.textContent = lang.toUpperCase();
+    langCurrentName.textContent = languageNames[lang];
     for (const option of langOptions) {
       option.setAttribute("aria-selected", String(option.dataset.lang === lang));
     }
@@ -695,7 +749,7 @@ import { languages, languageNames, strings } from "../i18n";
   }
 
   function isUrlTooLong(): boolean {
-    return buildUrl().length > MAX_URL_LENGTH;
+    return !urlPending && (shareUrl.textContent ?? "").length > MAX_URL_LENGTH;
   }
 
   function hasInvalidUrl(): boolean {
@@ -711,7 +765,7 @@ import { languages, languageNames, strings } from "../i18n";
     const invalidUrl = hasInvalidUrl();
     const checkingAudio = driveAudioStatus === "pending" || driveAudioStatus === "invalid" || audioLoadStatus === "pending" || audioLoadStatus === "invalid";
     document.querySelectorAll<HTMLButtonElement>("[data-requires-audio]").forEach((button) => {
-      button.disabled = !hasAudio || tooLong || invalidUrl || checkingAudio;
+      button.disabled = !hasAudio || urlPending || tooLong || invalidUrl || checkingAudio;
     });
     if (tooLong) {
       formStatus.textContent = t("errorUrlTooLong").replace("{max}", String(MAX_URL_LENGTH));
@@ -740,6 +794,10 @@ import { languages, languageNames, strings } from "../i18n";
     document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((el) => {
       const key = el.dataset.i18nAria as keyof Strings;
       if (strings[lang][key]) el.setAttribute("aria-label", strings[lang][key]);
+    });
+    document.querySelectorAll<HTMLElement>("[data-i18n-title]").forEach((el) => {
+      const key = el.dataset.i18nTitle as keyof Strings;
+      if (strings[lang][key]) el.setAttribute("title", strings[lang][key]);
     });
   }
 
@@ -950,12 +1008,7 @@ import { languages, languageNames, strings } from "../i18n";
 
   async function copy(button: HTMLButtonElement, target: HTMLElement): Promise<void> {
     if (button.disabled) return;
-    let text = target === shareUrl ? buildUrl() : target instanceof HTMLInputElement ? target.value : (target.textContent ?? "").trim();
-    if (target === shareUrl) shareUrl.textContent = text;
-    if (!text) {
-      updateUrl();
-      text = shareUrl.textContent ?? "";
-    }
+    const text = target instanceof HTMLInputElement ? target.value : (target.textContent ?? "").trim();
     if (!text) return reportCopy(button, false);
     try {
       await navigator.clipboard.writeText(text);
@@ -1026,7 +1079,11 @@ import { languages, languageNames, strings } from "../i18n";
     const input = event.target as HTMLInputElement | HTMLTextAreaElement;
     const field = input.name as Field;
     if (!(field in values)) return;
+    loadToken++;
+    invalidCapsule = false;
+    capsuleError.hidden = true;
     values[field] = input.value;
+    updateUrl(false);
     if (input instanceof HTMLInputElement) clearError(input);
     formStatus.textContent = "";
     formStatus.classList.remove("error");
@@ -1126,15 +1183,22 @@ import { languages, languageNames, strings } from "../i18n";
     if (mode === "landing" && form.parentElement !== landingSlot) landingSlot.replaceChildren(form);
   });
 
-  window.addEventListener("popstate", () => {
-    readFromUrl();
+  async function loadFromUrl(): Promise<void> {
+    const token = ++loadToken;
+    urlToken++;
+    urlPending = true;
+    updateActionButtons();
+    if (!await readFromUrl(token)) return;
     mode = fields.some((field) => values[field]) ? "card" : "landing";
     syncForm();
     applyI18n();
     scheduleDriveAudioCheck(values.audio, true);
     scheduleAudioLoadCheck(values.audio, true);
+    if (invalidCapsule) urlPending = false;
     render();
-  });
+  }
+
+  window.addEventListener("popstate", () => { void loadFromUrl(); });
 
   let dedicationRaf: number | undefined;
   function scheduleDedicationPlacement(): void {
@@ -1144,9 +1208,6 @@ import { languages, languageNames, strings } from "../i18n";
   }
 
   window.addEventListener("resize", scheduleDedicationPlacement);
-  document.fonts?.ready.then(() => {
-    if (mode === "card") placeDedication();
-  });
 
   function waitForImageReady(image: HTMLImageElement): Promise<void> {
     const firstSrc = image.getAttribute("src");
@@ -1223,6 +1284,23 @@ import { languages, languageNames, strings } from "../i18n";
     });
   }
 
+  async function waitForFontsReady(): Promise<void> {
+    const text = document.body.textContent ?? "";
+    const fonts = [
+      '400 1em "DM Sans"',
+      '500 1em "DM Sans"',
+      '600 1em "DM Sans"',
+      '500 1em "Fraunces"',
+      '650 1em "Fraunces"',
+    ];
+    const results = await Promise.allSettled(fonts.map((font) => document.fonts.load(font, text)));
+    results.forEach((result, index) => {
+      if (result.status === "rejected") console.error(`Could not load font ${fonts[index]}`, result.reason);
+    });
+    await document.fonts.ready;
+    if (mode === "card") placeDedication();
+  }
+
   async function revealApp(): Promise<void> {
     const root = document.documentElement;
     if (root.dataset.boot !== "loading") {
@@ -1231,6 +1309,7 @@ import { languages, languageNames, strings } from "../i18n";
     }
     try {
       await Promise.all([
+        waitForFontsReady(),
         waitForImageReady(byId<HTMLImageElement>("card-cover")),
         waitForAudioReady(parseMedia(values.audio)),
       ]);
@@ -1239,13 +1318,7 @@ import { languages, languageNames, strings } from "../i18n";
     }
   }
 
-  readFromUrl();
-  syncForm();
-  applyI18n();
-  scheduleDriveAudioCheck(values.audio, true);
-  scheduleAudioLoadCheck(values.audio, true);
-  mode = fields.some((field) => values[field]) ? "card" : "landing";
-  render();
+  await loadFromUrl();
   void revealApp();
 </script>
 </Base>

@@ -36,6 +36,7 @@ export function detectLang(): Lang {
 export type Strings = {
   pageTitle: string;
   pageDescription: string;
+  noJavaScript: string;
   skipLink: string;
   brand: string;
   languageLabel: string;
@@ -70,6 +71,8 @@ export type Strings = {
   errorRequired: string;
   errorDriveMedia: string;
   errorUrlTooLong: string;
+  errorCapsule: string;
+  errorCompressionUnsupported: string;
   submit: string;
   copy: string;
   copied: string;
@@ -79,6 +82,7 @@ export type Strings = {
   previewAudio: string;
   cardEyebrow: string;
   cardPlayLabel: string;
+  playerTitle: string;
   cardNoAudio: string;
   cardAudioError: string;
   openOriginal: string;
@@ -95,6 +99,7 @@ export const strings: Record<Lang, Strings> = {
   es: {
     pageTitle: "Echonotes — una canción, una dedicatoria",
     pageDescription: "Convierte un enlace a una canción en una tarjeta compartible con portada, título, autor y dedicatoria.",
+    noJavaScript: "Activa JavaScript para usar Echonotes.",
     skipLink: "Saltar al contenido",
     brand: "Echonotes",
     languageLabel: "Idioma",
@@ -129,6 +134,8 @@ export const strings: Record<Lang, Strings> = {
     errorRequired: "El enlace de la canción es obligatorio.",
     errorDriveMedia: "El archivo de Drive debe ser un audio o un vídeo.",
     errorUrlTooLong: "El enlace supera el límite de {max} caracteres. Acorta la dedicatoria o los otros campos.",
+    errorCapsule: "El enlace de la cápsula no es válido o está incompleto.",
+    errorCompressionUnsupported: "Tu navegador no puede abrir este enlace comprimido. Actualízalo o usa otro navegador.",
     submit: "Crear tarjeta",
     copy: "Copiar enlace",
     copied: "Enlace copiado",
@@ -138,6 +145,7 @@ export const strings: Record<Lang, Strings> = {
     previewAudio: "Canción adjunta",
     cardEyebrow: "Cápsula sonora",
     cardPlayLabel: "Reproducir canción",
+    playerTitle: "Reproductor de la canción",
     cardNoAudio: "Esta cápsula no incluye audio.",
     cardAudioError: "No se pudo cargar el audio. Comprueba el enlace.",
     openOriginal: "Abrir enlace original",
@@ -147,11 +155,12 @@ export const strings: Record<Lang, Strings> = {
     close: "Cerrar",
     footer: "Hecho para las canciones que se regalan.",
     footerCta: "Puedes crear tu propia cápsula sonora",
-    footerHere: "aquí",
+    footerHere: "aquí.",
   },
   ca: {
     pageTitle: "Echonotes — una cançó, una dedicatòria",
     pageDescription: "Converteix un enllaç a una cançó en una targeta per compartir amb portada, títol, autor i dedicatòria.",
+    noJavaScript: "Activa JavaScript per fer servir Echonotes.",
     skipLink: "Vés al contingut",
     brand: "Echonotes",
     languageLabel: "Idioma",
@@ -186,6 +195,8 @@ export const strings: Record<Lang, Strings> = {
     errorRequired: "L'enllaç de la cançó és obligatori.",
     errorDriveMedia: "El fitxer de Drive ha de ser un àudio o un vídeo.",
     errorUrlTooLong: "L'enllaç supera el límit de {max} caràcters. Escurça la dedicatòria o els altres camps.",
+    errorCapsule: "L'enllaç de la càpsula no és vàlid o està incomplet.",
+    errorCompressionUnsupported: "El teu navegador no pot obrir aquest enllaç comprimit. Actualitza'l o fes servir un altre navegador.",
     submit: "Crear targeta",
     copy: "Copiar enllaç",
     copied: "Enllaç copiat",
@@ -195,6 +206,7 @@ export const strings: Record<Lang, Strings> = {
     previewAudio: "Cançó adjunta",
     cardEyebrow: "Càpsula sonora",
     cardPlayLabel: "Reproduir cançó",
+    playerTitle: "Reproductor de la cançó",
     cardNoAudio: "Aquesta càpsula no inclou àudio.",
     cardAudioError: "No s'ha pogut carregar l'àudio. Comprova l'enllaç.",
     openOriginal: "Obre l'enllaç original",
@@ -204,11 +216,12 @@ export const strings: Record<Lang, Strings> = {
     close: "Tancar",
     footer: "Fet per a les cançons que es regalen.",
     footerCta: "Pots crear la teva pròpia càpsula sonora",
-    footerHere: "aquí",
+    footerHere: "aquí.",
   },
   en: {
     pageTitle: "Echonotes — a song, a dedication",
     pageDescription: "Turn a link to a song into a shareable card with cover art, title, artist and a dedication.",
+    noJavaScript: "Enable JavaScript to use Echonotes.",
     skipLink: "Skip to content",
     brand: "Echonotes",
     languageLabel: "Language",
@@ -243,6 +256,8 @@ export const strings: Record<Lang, Strings> = {
     errorRequired: "The song link is required.",
     errorDriveMedia: "The Drive file must be audio or video.",
     errorUrlTooLong: "The link exceeds the {max}-character limit. Shorten the dedication or the other fields.",
+    errorCapsule: "The capsule link is invalid or incomplete.",
+    errorCompressionUnsupported: "Your browser cannot open this compressed link. Update it or use another browser.",
     submit: "Create card",
     copy: "Copy link",
     copied: "Link copied",
@@ -252,6 +267,7 @@ export const strings: Record<Lang, Strings> = {
     previewAudio: "Song attached",
     cardEyebrow: "Sound capsule",
     cardPlayLabel: "Play song",
+    playerTitle: "Song player",
     cardNoAudio: "This capsule has no audio.",
     cardAudioError: "The audio could not be loaded. Check the link.",
     openOriginal: "Open original link",
@@ -261,11 +277,12 @@ export const strings: Record<Lang, Strings> = {
     close: "Close",
     footer: "Made for songs that are gifts.",
     footerCta: "Create your own sound capsule",
-    footerHere: "here",
+    footerHere: "here.",
   },
   de: {
     pageTitle: "Echonotes — ein Lied, eine Widmung",
     pageDescription: "Verwandle einen Link zu einem Lied in eine teilbare Karte mit Cover, Titel, Interpret und Widmung.",
+    noJavaScript: "Aktiviere JavaScript, um Echonotes zu nutzen.",
     skipLink: "Zum Inhalt springen",
     brand: "Echonotes",
     languageLabel: "Sprache",
@@ -300,6 +317,8 @@ export const strings: Record<Lang, Strings> = {
     errorRequired: "Der Lied-Link ist erforderlich.",
     errorDriveMedia: "Die Drive-Datei muss ein Audio oder Video sein.",
     errorUrlTooLong: "Der Link überschreitet das Limit von {max} Zeichen. Kürze die Widmung oder die anderen Felder.",
+    errorCapsule: "Der Kapsellink ist ungültig oder unvollständig.",
+    errorCompressionUnsupported: "Dein Browser kann diesen komprimierten Link nicht öffnen. Aktualisiere ihn oder verwende einen anderen Browser.",
     submit: "Karte erstellen",
     copy: "Link kopieren",
     copied: "Link kopiert",
@@ -309,6 +328,7 @@ export const strings: Record<Lang, Strings> = {
     previewAudio: "Lied angehängt",
     cardEyebrow: "Klangkapsel",
     cardPlayLabel: "Lied abspielen",
+    playerTitle: "Lied-Player",
     cardNoAudio: "Diese Kapsel enthält kein Audio.",
     cardAudioError: "Audio konnte nicht geladen werden. Prüfe den Link.",
     openOriginal: "Original-Link öffnen",
@@ -318,6 +338,6 @@ export const strings: Record<Lang, Strings> = {
     close: "Schließen",
     footer: "Für Lieder, die man verschenkt.",
     footerCta: "Erstelle deine eigene Klangkapsel",
-    footerHere: "hier",
+    footerHere: "hier.",
   },
 };
