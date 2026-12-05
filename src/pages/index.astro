@@ -1,0 +1,1251 @@
+---
+import Base from "../layouts/Base.astro";
+import { languages, languageNames, strings } from "../i18n";
+---
+<Base title={strings.es.pageTitle} description={strings.es.pageDescription}>
+  <header id="site-header" class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 pt-5 sm:px-8 lg:px-12">
+    <a href="/" class="inline-flex items-end gap-3 rounded-lg" aria-label="Echonotes">
+      <img class="h-11 w-auto shrink-0" src="/logo.svg" alt="" aria-hidden="true" width="61" height="44" />
+      <span class="pb-px font-display text-xl font-semibold leading-none tracking-tight sm:text-[1.35rem]" data-i18n="brand">Echonotes</span>
+    </a>
+
+    <div class="lang-picker" id="lang-picker">
+      <label class="visually-hidden" id="lang-label" data-i18n="languageLabel">Idioma</label>
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-controls="lang-menu" aria-expanded="false" aria-labelledby="lang-label lang-current">
+        <span class="lang-current" id="lang-current">Español</span>
+        <svg class="lang-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="listbox" aria-labelledby="lang-label" hidden>
+        {languages.map((lang) => (
+          <li class="lang-option" role="option" data-lang={lang} aria-selected={lang === "es"} tabindex="-1">
+            <span>{languageNames[lang]}</span>
+            <svg class="lang-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content" class="relative z-0 mx-auto w-full max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14 lg:px-12 lg:pb-24">
+    <section id="landing-view" class="pt-2 grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16 xl:gap-24">
+      <div class="fade-in">
+        <p class="stamp mb-6 w-fit" data-i18n="heroEyebrow">Cápsulas musicales para compartir</p>
+        <h1 class="font-display text-[clamp(2.7rem,7vw,5.1rem)] font-semibold leading-[0.99] tracking-[-0.04em]">
+          <span data-i18n="heroTitlePrefix">Una canción nunca es solo</span>
+          <span class="relative mt-2 block w-fit text-clay">
+            <span data-i18n="heroTitleAccent">un archivo</span>
+            <svg class="absolute -bottom-3 left-0 w-full" height="12" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 8.5C64 3.4 151 2.2 298 6.4" fill="none" stroke="#c85d45" stroke-width="2.5" stroke-linecap="round" opacity=".55" />
+            </svg>
+          </span>
+        </h1>
+        <p class="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-lg" data-i18n="heroBody">
+          Es el momento en que te acordaste de alguien. Pega los enlaces, escribe la dedicatoria y comparte una tarjeta que suena.
+        </p>
+
+        <hr class="divider-line my-9" />
+
+        <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl" data-i18n="howTitle">Cómo funciona</h2>
+        <p class="mt-2 text-sm text-muted sm:text-base" data-i18n="howBody">Rellena el formulario, crea la tarjeta y copia el enlace para compartir.</p>
+        <ol class="mt-6 space-y-4">
+          <li class="flex items-start gap-4">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d4c3b1] bg-[#f9f1e7] font-display text-sm font-semibold text-clay">1</span>
+            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepOne">Pega el enlace de tu audio</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d4c3b1] bg-[#f9f1e7] font-display text-sm font-semibold text-clay">2</span>
+            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepTwo">Añade portada, título y autor</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d4c3b1] bg-[#f9f1e7] font-display text-sm font-semibold text-clay">3</span>
+            <span class="pt-1 text-[0.95rem] leading-relaxed" data-i18n="stepThree">Escribe la dedicatoria y comparte</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="fade-in card-shell p-5 sm:p-7 lg:p-9">
+        <div id="form-slot-landing">
+          <form id="capsule-form" aria-labelledby="form-title" novalidate>
+            <div class="mb-6">
+              <h2 class="font-display text-[1.8rem] font-semibold tracking-tight sm:text-[2rem]" id="form-title" data-i18n="formTitle">Crea tu cápsula</h2>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted" data-i18n="formIntro">Puedes dejar en blanco lo que no tengas: la tarjeta se adapta.</p>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="field-label" for="audio">
+                  <span data-i18n="labelAudio">Enlace de la canción</span><span class="ml-0.5 text-clay" aria-hidden="true">*</span>
+                </label>
+                <span class="field-hint" id="audio-hint" data-i18n="hintAudio">Enlace directo a un audio.</span>
+                <input class="field-input mt-2" type="url" id="audio" name="audio" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://ejemplo.com/mi-audio" aria-describedby="audio-hint" aria-invalid="false" required data-error="audio-error" data-i18n-ph="placeholderAudio" />
+                <span class="field-error" id="audio-error"></span>
+              </div>
+              <div>
+                <label class="field-label" for="image" data-i18n="labelImage">Enlace a la portada</label>
+                <span class="field-hint" id="image-hint" data-i18n="hintImage">Enlace directo a una imagen.</span>
+                <input class="field-input mt-2" type="url" id="image" name="image" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://ejemplo.com/portada.jpg" aria-describedby="image-hint" aria-invalid="false" data-error="image-error" data-i18n-ph="placeholderImage" />
+                <span class="field-error" id="image-error"></span>
+              </div>
+              <div>
+                <label class="field-label" for="title" data-i18n="labelTitle">Título de la canción</label>
+                <span class="field-hint" id="title-hint" data-i18n="hintTitle">Aparecerá destacado en la tarjeta.</span>
+                <input class="field-input mt-2" type="text" id="title" name="title" maxlength="120" placeholder="Nombre de la canción" aria-describedby="title-hint" data-i18n-ph="placeholderTitle" />
+              </div>
+              <div>
+                <label class="field-label" for="author" data-i18n="labelAuthor">Autor o artista</label>
+                <span class="field-hint" id="author-hint" data-i18n="hintAuthor">La persona o grupo que la interpreta.</span>
+                <input class="field-input mt-2" type="text" id="author" name="author" maxlength="120" placeholder="Nombre del artista" aria-describedby="author-hint" data-i18n-ph="placeholderAuthor" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="field-label" for="dedication" data-i18n="labelDedication">Dedicatoria</label>
+                <span class="field-hint" id="dedication-hint" data-i18n="hintDedication">Unas palabras para quien va a escucharla.</span>
+                <textarea class="field-input mt-2" id="dedication" name="dedication" maxlength="1800" placeholder="Para ti, porque..." aria-describedby="dedication-hint" data-i18n-ph="placeholderDedication"></textarea>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button class="btn-primary" type="submit" data-requires-audio data-i18n="submit" disabled>Crear tarjeta</button>
+              <span class="relative inline-flex items-center">
+                <button class="btn-secondary copy-button" type="button" id="copy-button" command="--copy" commandfor="share-url" data-requires-audio data-i18n="copy" disabled>Copiar enlace</button>
+                <span class="copy-tip" id="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <p class="status-msg" id="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="preview-label mt-5" data-i18n="previewLabel">Vista previa</div>
+        <div class="flex h-40 gap-4 overflow-hidden rounded-xl border border-[#e4d9cc] bg-[#f9f2ea] p-4" id="preview-panel">
+          <div class="cover-frame h-20 w-20 shrink-0 rounded-lg" data-cover-slot>
+            <img id="preview-cover" alt="" hidden />
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="truncate font-display text-lg font-semibold leading-tight" id="preview-title" hidden></p>
+            <p class="mt-1 truncate text-xs font-medium uppercase tracking-[0.1em] text-muted" id="preview-author" hidden></p>
+            <p class="mt-2 line-clamp-2 text-sm leading-snug text-muted" id="preview-dedication" hidden></p>
+            <p class="mt-2 text-xs font-semibold text-clay" id="preview-audio" hidden data-i18n="previewAudio">Canción adjunta</p>
+            <p class="text-sm italic text-muted" id="preview-empty" data-i18n="previewNoData">Tu tarjeta aparecerá aquí</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="card-view" class="fade-in mx-auto flex w-full max-w-4xl flex-col items-center" hidden>
+      <article class="note-card w-full overflow-hidden px-5 pb-7 pt-10 sm:px-9 sm:pb-10 sm:pt-12">
+        <div class="card-grid grid gap-7 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] sm:gap-9 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-12">
+          <div class="mx-auto flex h-full w-full max-w-[280px] items-center justify-center sm:mx-0" data-cover-slot>
+            <div class="cover-frame cover-frame--adaptive w-full">
+              <img id="card-cover" alt="" hidden />
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col">
+            <h2 class="font-display text-[clamp(2rem,5vw,3.3rem)] font-semibold leading-[1.05] tracking-[-0.035em]" id="card-title" hidden></h2>
+            <p class="mt-2 text-sm font-semibold uppercase tracking-[0.16em] text-clay" id="card-author" hidden></p>
+
+            <div class="mt-6">
+              <div class="audio-shell" id="audio-shell" hidden>
+                <p class="audio-label" data-i18n="cardPlayLabel">Reproducir canción</p>
+                <audio id="audio-player" controls preload="metadata"></audio>
+                <iframe class="media-embed" id="media-embed" title="Reproductor de la canción" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+                <a class="media-source" id="media-source" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openOriginal" hidden>Abrir enlace original</a>
+                <p class="mt-2 text-xs leading-relaxed text-danger" id="card-audio-error" role="status" hidden data-i18n="cardAudioError">No se pudo cargar el audio. Comprueba el enlace.</p>
+              </div>
+              <p class="rounded-lg border border-dashed border-[#d8c9b8] bg-[#f8f0e6] p-4 text-sm text-muted" id="no-audio" hidden data-i18n="cardNoAudio">Esta cápsula no incluye audio.</p>
+            </div>
+
+            <div id="card-dedication-inline"></div>
+          </div>
+        </div>
+
+        <div id="card-dedication-full">
+          <div class="dedication-note text-lg sm:text-xl" id="card-dedication" data-placement="full" hidden></div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer id="landing-footer" class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 text-center text-xs tracking-wide text-muted sm:px-8 lg:px-12" data-i18n="footer">
+    Hecho para las canciones que se regalan.
+  </footer>
+
+  <footer id="card-footer" class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-5 pb-10 pt-2 text-center text-xs tracking-wide text-muted sm:px-8 lg:px-12" hidden>
+    <img class="h-8 w-auto" src="/logo.svg" alt="" aria-hidden="true" width="45" height="32" />
+    <p>
+      <span data-i18n="footerCta">Puedes crear tu propia cápsula sonora</span>{" "}<a class="font-semibold text-clay underline decoration-[#d8a690] underline-offset-4 transition-colors hover:text-clay-deep" href="/" data-i18n="footerHere">aquí</a>.
+    </p>
+  </footer>
+
+  <code class="visually-hidden" id="share-url"></code>
+
+  <dialog class="card-shell w-[min(94vw,760px)] p-5 backdrop:bg-[#2c241f]/40 sm:p-8" id="editor-dialog" aria-labelledby="editor-title">
+    <div class="mb-5 flex items-center justify-between gap-4">
+      <h2 class="font-display text-2xl font-semibold tracking-tight" id="editor-title" data-i18n="editTitle">Editar cápsula</h2>
+      <button class="btn-secondary min-h-10 px-4 py-2" type="button" id="close-editor" data-i18n="close">Cerrar</button>
+    </div>
+    <div id="form-slot-dialog"></div>
+  </dialog>
+<script>
+  import {
+    detectLang,
+    languageNames,
+    normalizeLang,
+    strings,
+    type Lang,
+    type Strings,
+  } from "../i18n";
+
+  type Field = "audio" | "image" | "title" | "author" | "dedication";
+  type AudioCheckStatus = "idle" | "pending" | "valid" | "invalid";
+  type Media =
+    | { kind: "audio"; src: string }
+    | { kind: "embed"; provider: "spotify" | "youtube" | "drive"; src: string; height?: string };
+  const fields: Field[] = ["audio", "image", "title", "author", "dedication"];
+  const urlFields: Field[] = ["audio", "image"];
+  const aliases: Record<Field, string[]> = {
+    audio: ["mp3", "src"],
+    image: ["img", "cover"],
+    title: [],
+    author: ["artist"],
+    dedication: ["message", "dedicatoria"],
+  };
+  const canonicalKeys = [
+    ...fields,
+    ...Object.values(aliases).flat(),
+    "lang",
+  ];
+  const MAX_URL_LENGTH = 1800;
+
+  const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+  const landing = byId<HTMLElement>("landing-view");
+  const cardView = byId<HTMLElement>("card-view");
+  const header = byId<HTMLElement>("site-header");
+  const landingFooter = byId<HTMLElement>("landing-footer");
+  const cardFooter = byId<HTMLElement>("card-footer");
+  const form = byId<HTMLFormElement>("capsule-form");
+  const landingSlot = byId<HTMLElement>("form-slot-landing");
+  const dialogSlot = byId<HTMLElement>("form-slot-dialog");
+  const dialog = byId<HTMLDialogElement>("editor-dialog");
+  const langPicker = byId<HTMLElement>("lang-picker");
+  const langTrigger = byId<HTMLButtonElement>("lang-trigger");
+  const langMenu = byId<HTMLElement>("lang-menu");
+  const langCurrent = byId<HTMLElement>("lang-current");
+  const langOptions = Array.from(langMenu.querySelectorAll<HTMLElement>("[data-lang]"));
+  const shareUrl = byId<HTMLElement>("share-url");
+  const formStatus = byId<HTMLElement>("form-status");
+  const audioPlayer = byId<HTMLAudioElement>("audio-player");
+
+  let lang: Lang = "es";
+  let mode: "landing" | "card" = "landing";
+  let values: Record<Field, string> = {
+    audio: "",
+    image: "",
+    title: "",
+    author: "",
+    dedication: "",
+  };
+  let driveAudioStatus: AudioCheckStatus = "idle";
+  let driveAudioTimer: number | undefined;
+  let driveAudioController: AbortController | undefined;
+  let driveAudioToken = 0;
+  let audioLoadStatus: AudioCheckStatus = "idle";
+  let audioLoadTimer: number | undefined;
+  let audioLoadProbe: HTMLAudioElement | undefined;
+  let audioLoadToken = 0;
+
+  const t = (key: keyof Strings): string => strings[lang][key];
+
+  function openLangMenu(prefer: "selected" | "first" = "selected"): void {
+    langMenu.hidden = false;
+    langTrigger.setAttribute("aria-expanded", "true");
+    const target = prefer === "first" ? langOptions[0] : langOptions.find((option) => option.dataset.lang === lang);
+    target?.focus();
+  }
+
+  function closeLangMenu(restoreFocus = false): void {
+    langMenu.hidden = true;
+    langTrigger.setAttribute("aria-expanded", "false");
+    if (restoreFocus) langTrigger.focus();
+  }
+
+  function moveLangFocus(delta: number): void {
+    const current = document.activeElement as HTMLElement | null;
+    const index = current ? langOptions.indexOf(current) : -1;
+    const next = index === -1
+      ? langOptions.findIndex((option) => option.dataset.lang === lang)
+      : (index + delta + langOptions.length) % langOptions.length;
+    langOptions[(next < 0 ? 0 : next)]?.focus();
+  }
+
+  function selectLang(nextLang: Lang): void {
+    lang = nextLang;
+    try {
+      localStorage.setItem("echonotes-lang", lang);
+    } catch {}
+    applyI18n();
+    syncForm();
+    render();
+    closeLangMenu(true);
+  }
+
+  function readField(params: URLSearchParams, field: Field): string {
+    for (const key of [field, ...aliases[field]]) {
+      const value = params.get(key)?.trim();
+      if (value) return value;
+    }
+    return "";
+  }
+
+  function readFromUrl(): void {
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) values[field] = readField(params, field);
+    const fromUrl = normalizeLang(params.get("lang"));
+    lang = fromUrl ?? detectLang();
+  }
+
+  function normalizeHref(value: string): string {
+    const trimmed = value.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("//")) return `https:${trimmed}`;
+    if (/^[a-z][a-z\d+.-]*:\/\//i.test(trimmed)) return trimmed;
+    if (/^(?:https?|ftp|file|mailto|tel|data|blob|javascript|vbscript):/i.test(trimmed)) return trimmed;
+    return `https://${trimmed}`;
+  }
+
+  function safeUrl(value: string): string | undefined {
+    const trimmed = value.trim();
+    if (!trimmed || /\s/.test(trimmed)) return undefined;
+    const normalized = normalizeHref(trimmed);
+    if (!normalized) return undefined;
+    try {
+      const url = new URL(normalized);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+      const host = url.hostname;
+      const validHost =
+        host === "localhost" ||
+        host.startsWith("[") ||
+        /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(host.replace(/\.$/, ""));
+      return validHost ? url.href : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  function isDriveHref(href: string): boolean {
+    const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+    return ["drive.google.com", "docs.google.com", "drive.usercontent.google.com"].includes(host);
+  }
+
+  function driveImageParts(href: string): { id: string; resourceKey: string | null } | undefined {
+    if (!isDriveHref(href)) return undefined;
+    const url = new URL(href);
+    const id = url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/)?.[1] ?? url.searchParams.get("id");
+    if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) return undefined;
+    return { id, resourceKey: url.searchParams.get("resourcekey") };
+  }
+
+  function resolveImageUrl(value: string): string | undefined {
+    const href = safeUrl(value);
+    if (!href) return undefined;
+    const drive = driveImageParts(href);
+    if (!drive) return href;
+    const key = drive.resourceKey ? `?resourcekey=${encodeURIComponent(drive.resourceKey)}` : "";
+    return `https://lh3.googleusercontent.com/d/${drive.id}=w1600${key}`;
+  }
+
+  function resolveImageFallback(value: string): string | undefined {
+    const href = safeUrl(value);
+    if (!href) return undefined;
+    const drive = driveImageParts(href);
+    if (!drive) return undefined;
+    const key = drive.resourceKey ? `&resourcekey=${encodeURIComponent(drive.resourceKey)}` : "";
+    return `https://drive.google.com/thumbnail?id=${drive.id}${key}&sz=w1600`;
+  }
+
+  function parseMedia(value: string): Media | undefined {
+    const href = safeUrl(value);
+    if (!href) return undefined;
+    const url = new URL(href);
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    const parts = url.pathname.split("/").filter(Boolean);
+
+    if (host === "open.spotify.com") {
+      const types = new Set(["track", "album", "playlist", "episode", "show", "artist"]);
+      const typeIndex = parts.findIndex((part) => types.has(part));
+      const type = parts[typeIndex];
+      const id = parts[typeIndex + 1];
+      if (type && id && /^[A-Za-z0-9]+$/.test(id)) {
+        return {
+          kind: "embed",
+          provider: "spotify",
+          src: `https://open.spotify.com/embed/${type}/${id}`,
+          height: type === "track" || type === "episode" ? "152" : "352",
+        };
+      }
+    }
+
+    if (host === "youtu.be") {
+      const id = parts[0];
+      if (id && /^[A-Za-z0-9_-]{11}$/.test(id)) {
+        return { kind: "embed", provider: "youtube", src: `https://www.youtube-nocookie.com/embed/${id}` };
+      }
+    }
+
+    if (["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"].includes(host)) {
+      let id = url.pathname === "/watch" ? url.searchParams.get("v") : null;
+      if (!id && ["shorts", "embed", "live", "v"].includes(parts[0] ?? "")) id = parts[1] ?? null;
+      if (id && /^[A-Za-z0-9_-]{11}$/.test(id)) {
+        return { kind: "embed", provider: "youtube", src: `https://www.youtube-nocookie.com/embed/${id}` };
+      }
+      const list = url.searchParams.get("list");
+      if (list && /^[A-Za-z0-9_-]{10,}$/.test(list)) {
+        return {
+          kind: "embed",
+          provider: "youtube",
+          src: `https://www.youtube-nocookie.com/embed/videoseries?list=${list}`,
+        };
+      }
+    }
+
+    if (["drive.google.com", "docs.google.com", "drive.usercontent.google.com"].includes(host)) {
+      const id =
+        host === "drive.google.com"
+          ? url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/)?.[1] ?? url.searchParams.get("id")
+          : url.searchParams.get("id");
+      if (id && /^[A-Za-z0-9_-]+$/.test(id)) {
+        return {
+          kind: "embed",
+          provider: "drive",
+          src: `https://drive.google.com/file/d/${id}/preview`,
+          height: "190",
+        };
+      }
+    }
+
+    return { kind: "audio", src: href };
+  }
+
+  function buildUrl(): string {
+    const url = new URL(location.href);
+    for (const key of canonicalKeys) url.searchParams.delete(key);
+    for (const field of fields) {
+      const value = values[field].trim();
+      if (value) url.searchParams.set(field, value);
+    }
+    url.searchParams.set("lang", lang);
+    return url.toString();
+  }
+
+  function updateUrl(): void {
+    const next = buildUrl();
+    shareUrl.textContent = next;
+    if (next !== location.href) history.replaceState(null, "", next);
+  }
+
+  function linkError(el: HTMLInputElement, shown: boolean): void {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
+  }
+
+  function setError(input: HTMLInputElement, message: string): void {
+    input.setAttribute("aria-invalid", "true");
+    input.setCustomValidity(message);
+    const error = document.getElementById(input.dataset.error ?? "");
+    if (error) {
+      error.textContent = message;
+      error.classList.add("visible");
+    }
+    linkError(input, true);
+  }
+
+  function clearError(input: HTMLInputElement): void {
+    if (input.getAttribute("aria-invalid") !== "true" && input.validationMessage === "") return;
+    input.setAttribute("aria-invalid", "false");
+    input.setCustomValidity("");
+    const error = document.getElementById(input.dataset.error ?? "");
+    if (error) {
+      error.textContent = "";
+      error.classList.remove("visible");
+    }
+    linkError(input, false);
+  }
+
+  const announcer = document.createElement("div");
+  announcer.className = "visually-hidden";
+  announcer.setAttribute("aria-live", "polite");
+  document.body.append(announcer);
+  let announceTimer: number | undefined;
+  let lastAnnounced = "";
+
+  function announceError(input: HTMLInputElement): void {
+    const error = document.getElementById(input.dataset.error ?? "");
+    if (!error) return;
+    const label = input.labels?.[0]?.textContent?.trim() ?? "";
+    let message = `${label}: ${error.textContent?.trim() ?? ""}`;
+    if (message === lastAnnounced) message += "\u00A0";
+    lastAnnounced = message;
+    clearTimeout(announceTimer);
+    announcer.textContent = "";
+    announceTimer = window.setTimeout(() => {
+      announcer.textContent = message;
+    }, 500);
+  }
+
+  function validateField(input: HTMLInputElement): boolean {
+    const value = input.value.trim();
+    if (urlFields.includes(input.name as Field) && value && !safeUrl(value)) {
+      setError(input, t("errorUrl"));
+      return false;
+    }
+    clearError(input);
+    return true;
+  }
+
+  function showDriveAudioError(force = false): void {
+    const audioInput = form.elements.namedItem("audio") as HTMLInputElement;
+    if (!force && document.activeElement === audioInput) return;
+    const alreadyShown = audioInput.getAttribute("aria-invalid") === "true";
+    setError(audioInput, t("errorDriveMedia"));
+    if (!alreadyShown) announceError(audioInput);
+  }
+
+  function setDriveAudioResult(mime: string | null): void {
+    const audioInput = form.elements.namedItem("audio") as HTMLInputElement;
+    const valid = Boolean(mime && (mime.startsWith("audio/") || mime.startsWith("video/")));
+    if (valid) {
+      driveAudioStatus = "valid";
+      clearError(audioInput);
+    } else {
+      driveAudioStatus = "invalid";
+      showDriveAudioError();
+    }
+    updateActionButtons();
+  }
+
+  function showAudioLoadError(force = false): void {
+    const audioInput = form.elements.namedItem("audio") as HTMLInputElement;
+    if (!force && document.activeElement === audioInput) return;
+    const alreadyShown = audioInput.getAttribute("aria-invalid") === "true";
+    setError(audioInput, t("cardAudioError"));
+    if (!alreadyShown) announceError(audioInput);
+  }
+
+  function scheduleAudioLoadCheck(value: string, immediate = false): void {
+    const media = value ? parseMedia(value) : undefined;
+    const token = ++audioLoadToken;
+    if (audioLoadTimer) window.clearTimeout(audioLoadTimer);
+    audioLoadProbe?.pause();
+    audioLoadProbe?.removeAttribute("src");
+    audioLoadProbe?.load();
+    audioLoadProbe = undefined;
+
+    if (!media || media.kind !== "audio") {
+      audioLoadStatus = "idle";
+      updateActionButtons();
+      return;
+    }
+
+    audioLoadStatus = "pending";
+    updateActionButtons();
+
+    const run = () => {
+      if (token !== audioLoadToken) return;
+      const probe = new Audio();
+      audioLoadProbe = probe;
+      let settled = false;
+      const finish = (valid: boolean) => {
+        if (settled || token !== audioLoadToken) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        probe.removeEventListener("loadedmetadata", onLoaded);
+        probe.removeEventListener("error", onError);
+        probe.pause();
+        probe.removeAttribute("src");
+        probe.load();
+        if (audioLoadProbe === probe) audioLoadProbe = undefined;
+        audioLoadStatus = valid ? "valid" : "invalid";
+        if (!valid) showAudioLoadError();
+        updateActionButtons();
+      };
+      const onLoaded = () => finish(true);
+      const onError = () => finish(false);
+      const timeout = window.setTimeout(() => finish(false), 12000);
+      probe.preload = "metadata";
+      probe.muted = true;
+      probe.addEventListener("loadedmetadata", onLoaded);
+      probe.addEventListener("error", onError);
+      probe.src = media.src;
+      probe.load();
+    };
+
+    audioLoadTimer = window.setTimeout(run, immediate ? 0 : 700);
+  }
+
+  function scheduleDriveAudioCheck(value: string, immediate = false): void {
+    const href = safeUrl(value);
+    const isDrive = Boolean(href && isDriveHref(href));
+    const drive = href && isDrive ? driveImageParts(href) : undefined;
+    const token = ++driveAudioToken;
+    if (driveAudioTimer) window.clearTimeout(driveAudioTimer);
+    driveAudioController?.abort();
+    driveAudioController = undefined;
+
+    if (!isDrive) {
+      driveAudioStatus = "idle";
+      updateActionButtons();
+      return;
+    }
+
+    if (!drive) {
+      setDriveAudioResult(null);
+      return;
+    }
+
+    driveAudioStatus = "pending";
+    updateActionButtons();
+
+    const run = async () => {
+      if (token !== driveAudioToken) return;
+      const controller = new AbortController();
+      driveAudioController = controller;
+      const key = drive.resourceKey ? `?resourcekey=${encodeURIComponent(drive.resourceKey)}` : "";
+      const url = `https://drive.google.com/file/d/${drive.id}/view${key}`;
+      try {
+        const response = await fetch(url, { signal: controller.signal, credentials: "omit" });
+        const html = await response.text();
+        if (token !== driveAudioToken) return;
+        const mime = html.match(/"docs-dm":"([^"]+)"/)?.[1] ?? null;
+        setDriveAudioResult(response.ok ? mime : null);
+      } catch {
+        if (controller.signal.aborted || token !== driveAudioToken) return;
+        setDriveAudioResult(null);
+      }
+    };
+
+    driveAudioTimer = window.setTimeout(() => void run(), immediate ? 0 : 700);
+  }
+
+  function validateForm(): boolean {
+    if (isUrlTooLong()) {
+      updateActionButtons();
+      return false;
+    }
+    let firstInvalid: HTMLInputElement | undefined;
+    for (const field of fields) {
+      const input = form.elements.namedItem(field) as HTMLInputElement;
+      if (!validateField(input)) firstInvalid ??= input;
+    }
+    if (firstInvalid) {
+      formStatus.textContent = t("errorUrl");
+      formStatus.classList.add("error");
+      firstInvalid.focus();
+      return false;
+    }
+    if (!values.audio.trim()) {
+      const audioInput = form.elements.namedItem("audio") as HTMLInputElement;
+      setError(audioInput, t("errorRequired"));
+      formStatus.textContent = t("errorRequired");
+      formStatus.classList.add("error");
+      audioInput.focus();
+      return false;
+    }
+    const audioPending = driveAudioStatus === "pending" || audioLoadStatus === "pending";
+    const audioInvalid = driveAudioStatus === "invalid" || audioLoadStatus === "invalid";
+    if (audioPending || audioInvalid) {
+      const audioInput = form.elements.namedItem("audio") as HTMLInputElement;
+      if (audioInvalid) {
+        if (driveAudioStatus === "invalid") showDriveAudioError();
+        else showAudioLoadError();
+        if (document.activeElement !== audioInput) {
+          formStatus.textContent = driveAudioStatus === "invalid" ? t("errorDriveMedia") : t("cardAudioError");
+          formStatus.classList.add("error");
+          audioInput.focus();
+        }
+      }
+      updateActionButtons();
+      return false;
+    }
+    formStatus.textContent = "";
+    formStatus.classList.remove("error");
+    return true;
+  }
+
+  function syncLangPicker(): void {
+    langCurrent.textContent = languageNames[lang];
+    for (const option of langOptions) {
+      option.setAttribute("aria-selected", String(option.dataset.lang === lang));
+    }
+  }
+
+  function syncForm(): void {
+    for (const field of fields) {
+      const input = form.elements.namedItem(field) as HTMLInputElement | HTMLTextAreaElement;
+      input.value = values[field];
+    }
+    syncLangPicker();
+  }
+
+  function isUrlTooLong(): boolean {
+    return buildUrl().length > MAX_URL_LENGTH;
+  }
+
+  function hasInvalidUrl(): boolean {
+    return urlFields.some((field) => {
+      const value = values[field].trim();
+      return Boolean(value) && !safeUrl(value);
+    });
+  }
+
+  function updateActionButtons(): void {
+    const hasAudio = Boolean(values.audio.trim());
+    const tooLong = isUrlTooLong();
+    const invalidUrl = hasInvalidUrl();
+    const checkingAudio = driveAudioStatus === "pending" || driveAudioStatus === "invalid" || audioLoadStatus === "pending" || audioLoadStatus === "invalid";
+    document.querySelectorAll<HTMLButtonElement>("[data-requires-audio]").forEach((button) => {
+      button.disabled = !hasAudio || tooLong || invalidUrl || checkingAudio;
+    });
+    if (tooLong) {
+      formStatus.textContent = t("errorUrlTooLong").replace("{max}", String(MAX_URL_LENGTH));
+      formStatus.classList.add("error");
+      formStatus.dataset.urlLimit = "true";
+    } else if (formStatus.dataset.urlLimit === "true") {
+      formStatus.textContent = "";
+      formStatus.classList.remove("error");
+      delete formStatus.dataset.urlLimit;
+    }
+  }
+
+  function applyI18n(): void {
+    document.documentElement.lang = lang;
+    document.title = t("pageTitle");
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute("content", t("pageDescription"));
+    byId<HTMLElement>("skip-link").textContent = t("skipLink");
+    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n as keyof Strings;
+      if (strings[lang][key]) el.textContent = strings[lang][key];
+    });
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-i18n-ph]").forEach((el) => {
+      const key = el.dataset.i18nPh as keyof Strings;
+      if (strings[lang][key]) el.placeholder = strings[lang][key];
+    });
+    document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((el) => {
+      const key = el.dataset.i18nAria as keyof Strings;
+      if (strings[lang][key]) el.setAttribute("aria-label", strings[lang][key]);
+    });
+  }
+
+  function setImage(image: HTMLImageElement, field: Field, alt: string, adaptive = false): void {
+    const url = field === "image" ? resolveImageUrl(values[field]) : safeUrl(values[field]);
+    const fallbackUrl = field === "image" ? resolveImageFallback(values[field]) : undefined;
+    const frame = image.closest<HTMLElement>(".cover-frame");
+    const slot = image.closest<HTMLElement>("[data-cover-slot]") ?? frame;
+    const grid = adaptive ? slot?.closest<HTMLElement>(".card-grid") : null;
+    const setSlotVisible = (visible: boolean) => {
+      if (slot) slot.style.display = visible ? "" : "none";
+      if (grid) {
+        if (visible) grid.style.removeProperty("grid-template-columns");
+        else grid.style.gridTemplateColumns = "minmax(0, 1fr)";
+      }
+      if (!visible) frame?.style.removeProperty("aspect-ratio");
+    };
+    image.onerror = () => {
+      if (fallbackUrl && image.getAttribute("src") !== fallbackUrl) {
+        image.hidden = true;
+        setSlotVisible(false);
+        image.src = fallbackUrl;
+        return;
+      }
+      image.hidden = true;
+      setSlotVisible(false);
+      if (adaptive) placeDedication();
+    };
+    image.onload = () => {
+      if (adaptive && image.naturalWidth > 0 && image.naturalHeight > 0) {
+        frame?.style.setProperty("aspect-ratio", `${image.naturalWidth} / ${image.naturalHeight}`);
+      } else {
+        frame?.style.removeProperty("aspect-ratio");
+      }
+      image.hidden = false;
+      setSlotVisible(true);
+      if (adaptive) placeDedication();
+    };
+    image.alt = alt;
+    if (url) {
+      if (image.getAttribute("src") !== url) {
+        image.hidden = true;
+        setSlotVisible(false);
+        image.src = url;
+      } else if (image.complete && image.naturalWidth > 0) {
+        image.hidden = false;
+        setSlotVisible(true);
+      } else {
+        setSlotVisible(false);
+      }
+    } else {
+      image.removeAttribute("src");
+      image.hidden = true;
+      setSlotVisible(false);
+    }
+  }
+
+  function renderPreview(): void {
+    const hasAny = fields.some((field) => values[field].trim());
+    const previewTitle = byId<HTMLElement>("preview-title");
+    const previewAuthor = byId<HTMLElement>("preview-author");
+    const previewDedication = byId<HTMLElement>("preview-dedication");
+    const previewAudio = byId<HTMLElement>("preview-audio");
+    const previewEmpty = byId<HTMLElement>("preview-empty");
+    const previewPanel = byId<HTMLElement>("preview-panel");
+
+    previewPanel.classList.toggle("items-center", hasAny);
+    previewTitle.textContent = values.title.trim();
+    previewAuthor.textContent = values.author.trim();
+    previewDedication.textContent = values.dedication.trim();
+    previewTitle.hidden = !values.title.trim();
+    previewAuthor.hidden = !values.author.trim();
+    previewDedication.hidden = !values.dedication.trim();
+    previewAudio.hidden = !values.audio.trim();
+    previewEmpty.hidden = hasAny;
+
+    const coverAlt = values.title.trim() ? `${t("coverAlt")} ${values.title.trim()}` : t("brand");
+    setImage(byId<HTMLImageElement>("preview-cover"), "image", coverAlt);
+  }
+
+  function renderCard(): void {
+    const title = byId<HTMLElement>("card-title");
+    const author = byId<HTMLElement>("card-author");
+    const dedication = byId<HTMLElement>("card-dedication");
+    const audioShell = byId<HTMLElement>("audio-shell");
+    const audioError = byId<HTMLElement>("card-audio-error");
+    const noAudio = byId<HTMLElement>("no-audio");
+    const embed = byId<HTMLIFrameElement>("media-embed");
+    const mediaSource = byId<HTMLAnchorElement>("media-source");
+    const coverAlt = values.title.trim() ? `${t("coverAlt")} ${values.title.trim()}` : t("brand");
+
+    title.textContent = values.title.trim();
+    author.textContent = values.author.trim();
+    dedication.textContent = values.dedication.trim();
+    title.hidden = !values.title.trim();
+    author.hidden = !values.author.trim();
+    dedication.hidden = !values.dedication.trim();
+
+    setImage(byId<HTMLImageElement>("card-cover"), "image", coverAlt, true);
+
+    const media = parseMedia(values.audio);
+    audioPlayer.onerror = () => {
+      if (media?.kind !== "audio") return;
+      audioPlayer.hidden = true;
+      audioError.hidden = false;
+      placeDedication();
+    };
+
+    if (media?.kind === "audio") {
+      audioShell.hidden = false;
+      audioError.hidden = true;
+      audioPlayer.hidden = false;
+      noAudio.hidden = true;
+      embed.hidden = true;
+      embed.removeAttribute("src");
+      mediaSource.hidden = true;
+      if (audioPlayer.getAttribute("src") !== media.src) {
+        audioPlayer.src = media.src;
+        audioPlayer.load();
+      }
+    } else if (media?.kind === "embed") {
+      audioPlayer.removeAttribute("src");
+      audioPlayer.hidden = true;
+      audioError.hidden = true;
+      noAudio.hidden = true;
+      audioShell.hidden = false;
+      embed.hidden = false;
+      embed.dataset.provider = media.provider;
+      embed.style.height = media.height ? `${media.height}px` : "";
+      embed.title = t("cardPlayLabel");
+      if (embed.getAttribute("src") !== media.src) embed.src = media.src;
+      mediaSource.hidden = false;
+      mediaSource.href = safeUrl(values.audio) ?? media.src;
+    } else {
+      audioPlayer.removeAttribute("src");
+      embed.removeAttribute("src");
+      embed.hidden = true;
+      mediaSource.hidden = true;
+      audioShell.hidden = true;
+      audioError.hidden = true;
+      noAudio.hidden = false;
+      if (values.audio.trim()) {
+        audioShell.hidden = false;
+        audioError.hidden = false;
+        noAudio.hidden = true;
+      }
+    }
+
+    placeDedication();
+  }
+
+  function placeDedication(): void {
+    const dedication = byId<HTMLElement>("card-dedication");
+    const inlineSlot = byId<HTMLElement>("card-dedication-inline");
+    const fullSlot = byId<HTMLElement>("card-dedication-full");
+    const coverImage = byId<HTMLImageElement>("card-cover");
+    const coverSlot = coverImage.closest<HTMLElement>("[data-cover-slot]");
+    const cover = coverImage.closest<HTMLElement>(".cover-frame");
+    const column = inlineSlot.parentElement;
+    if (!cover || !coverSlot || !column) return;
+
+    if (dedication.hidden || !dedication.textContent?.trim()) {
+      dedication.dataset.placement = "full";
+      if (dedication.parentElement !== fullSlot) fullSlot.append(dedication);
+      return;
+    }
+
+    dedication.dataset.placement = "inline";
+    if (dedication.parentElement !== inlineSlot) inlineSlot.append(dedication);
+
+    if (coverSlot.style.display === "none") return;
+
+    const columnHeight = column.getBoundingClientRect().height;
+    const coverHeight = cover.getBoundingClientRect().height;
+    if (columnHeight > coverHeight * 2) {
+      dedication.dataset.placement = "full";
+      fullSlot.append(dedication);
+    }
+  }
+
+  function render(): void {
+    const hasAny = fields.some((field) => values[field].trim());
+    if (mode === "card" && !hasAny) mode = "landing";
+    const isCard = mode === "card";
+
+    header.hidden = isCard;
+    landingFooter.hidden = isCard;
+    cardFooter.hidden = !isCard;
+
+    if (isCard) {
+      landing.hidden = true;
+      cardView.hidden = false;
+      if (form.parentElement !== dialogSlot) dialogSlot.replaceChildren(form);
+      renderCard();
+    } else {
+      if (dialog.open) dialog.close();
+      landing.hidden = false;
+      cardView.hidden = true;
+      if (form.parentElement !== landingSlot) landingSlot.replaceChildren(form);
+      renderPreview();
+    }
+    updateUrl();
+    updateActionButtons();
+  }
+
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+  let lastCopyMessage = "";
+
+  async function copy(button: HTMLButtonElement, target: HTMLElement): Promise<void> {
+    if (button.disabled) return;
+    let text = target === shareUrl ? buildUrl() : target instanceof HTMLInputElement ? target.value : (target.textContent ?? "").trim();
+    if (target === shareUrl) shareUrl.textContent = text;
+    if (!text) {
+      updateUrl();
+      text = shareUrl.textContent ?? "";
+    }
+    if (!text) return reportCopy(button, false);
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopy(button, true);
+    } catch {
+      const legacy = document.createElement("textarea");
+      legacy.value = text;
+      legacy.setAttribute("readonly", "");
+      legacy.style.cssText = "position:fixed;top:0;opacity:0";
+      const active = document.activeElement as HTMLElement | null;
+      document.body.append(legacy);
+      legacy.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      legacy.remove();
+      active?.focus({ preventScroll: true });
+      reportCopy(button, ok);
+    }
+  }
+
+  function reportCopy(button: HTMLButtonElement, ok: boolean): void {
+    const tip = button.nextElementSibling as HTMLElement | null;
+    clearTimeout(copyTimers.get(button));
+    button.removeAttribute("data-copied");
+    button.removeAttribute("data-failed");
+    let message = ok ? t("copied") : t("copyFailed");
+    if (message === lastCopyMessage) message += "\u00A0";
+    lastCopyMessage = message;
+    if (tip) {
+      tip.textContent = "";
+      void button.offsetWidth;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      requestAnimationFrame(() => {
+        tip.textContent = message;
+        tip.setAttribute("data-visible", "");
+      });
+      copyTimers.set(button, window.setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        tip.removeAttribute("data-visible");
+        tip.textContent = "";
+      }, 2600));
+    }
+  }
+
+  if ("CommandEvent" in window) {
+    document.addEventListener("command", (event) => {
+      const commandEvent = event as unknown as { command?: string; source?: HTMLButtonElement };
+      if (!commandEvent.command?.startsWith("--copy") || commandEvent.source?.disabled) return;
+      const source = commandEvent.source;
+      const target = event.target as HTMLElement;
+      if (source && target) void copy(source, target);
+    }, true);
+  } else {
+    document.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[command^="--copy"]');
+      if (!button || button.disabled) return;
+      const target = document.getElementById(button.getAttribute("commandfor") ?? "");
+      if (target) void copy(button, target);
+    });
+  }
+
+  form.addEventListener("input", (event) => {
+    const input = event.target as HTMLInputElement | HTMLTextAreaElement;
+    const field = input.name as Field;
+    if (!(field in values)) return;
+    values[field] = input.value;
+    if (input instanceof HTMLInputElement) clearError(input);
+    formStatus.textContent = "";
+    formStatus.classList.remove("error");
+    if (field === "audio") {
+      scheduleDriveAudioCheck(values.audio);
+      scheduleAudioLoadCheck(values.audio);
+    }
+    updateActionButtons();
+    if (mode === "landing") renderPreview();
+  });
+
+  form.addEventListener("focusout", (event) => {
+    const input = event.target as HTMLInputElement;
+    if (!(input instanceof HTMLInputElement) || !urlFields.includes(input.name as Field)) return;
+    if (!input.value.trim()) return;
+    if (!validateField(input)) announceError(input);
+    if (input.name === "audio") {
+      if (driveAudioStatus === "invalid") showDriveAudioError(true);
+      else if (audioLoadStatus === "invalid") showAudioLoadError(true);
+      else if (driveAudioStatus === "idle" && audioLoadStatus === "idle") {
+        scheduleDriveAudioCheck(input.value, true);
+        scheduleAudioLoadCheck(input.value, true);
+      }
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    for (const field of fields) {
+      const input = form.elements.namedItem(field) as HTMLInputElement | HTMLTextAreaElement;
+      values[field] = input.value.trim();
+    }
+    syncForm();
+    if (!validateForm()) return;
+    mode = "card";
+    if (dialog.open) dialog.close();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  byId<HTMLButtonElement>("close-editor").addEventListener("click", () => dialog.close());
+
+  langTrigger.addEventListener("click", () => {
+    if (langMenu.hidden) openLangMenu();
+    else closeLangMenu();
+  });
+
+  langTrigger.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (langMenu.hidden) openLangMenu(event.key === "ArrowDown" ? "selected" : "first");
+      else moveLangFocus(event.key === "ArrowDown" ? 1 : -1);
+    } else if (event.key === "Escape" && !langMenu.hidden) {
+      event.preventDefault();
+      closeLangMenu(true);
+    }
+  });
+
+  langMenu.addEventListener("click", (event) => {
+    const option = (event.target as HTMLElement).closest<HTMLElement>("[data-lang]");
+    if (!option) return;
+    const nextLang = normalizeLang(option.dataset.lang);
+    if (nextLang) selectLang(nextLang);
+  });
+
+  langMenu.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      moveLangFocus(event.key === "ArrowDown" ? 1 : -1);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      langOptions[event.key === "Home" ? 0 : langOptions.length - 1]?.focus();
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      const option = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>("[data-lang]");
+      const nextLang = normalizeLang(option?.dataset.lang);
+      if (nextLang) selectLang(nextLang);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closeLangMenu(true);
+    } else if (event.key === "Tab") {
+      closeLangMenu();
+    }
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!langMenu.hidden && !langPicker.contains(event.target as Node)) closeLangMenu();
+  });
+
+  langPicker.addEventListener("focusout", () => {
+    requestAnimationFrame(() => {
+      if (!langPicker.contains(document.activeElement)) closeLangMenu();
+    });
+  });
+
+  dialog.addEventListener("close", () => {
+    if (mode === "landing" && form.parentElement !== landingSlot) landingSlot.replaceChildren(form);
+  });
+
+  window.addEventListener("popstate", () => {
+    readFromUrl();
+    mode = fields.some((field) => values[field]) ? "card" : "landing";
+    syncForm();
+    applyI18n();
+    scheduleDriveAudioCheck(values.audio, true);
+    scheduleAudioLoadCheck(values.audio, true);
+    render();
+  });
+
+  let dedicationRaf: number | undefined;
+  function scheduleDedicationPlacement(): void {
+    if (mode !== "card") return;
+    if (dedicationRaf) cancelAnimationFrame(dedicationRaf);
+    dedicationRaf = requestAnimationFrame(placeDedication);
+  }
+
+  window.addEventListener("resize", scheduleDedicationPlacement);
+  document.fonts?.ready.then(() => {
+    if (mode === "card") placeDedication();
+  });
+
+  function waitForImageReady(image: HTMLImageElement): Promise<void> {
+    const firstSrc = image.getAttribute("src");
+    if (!firstSrc) return Promise.resolve();
+    const fallbackSrc = resolveImageFallback(values.image);
+    return new Promise((resolve) => {
+      let settled = false;
+      let retryTimer: number | undefined;
+      let timeoutTimer: number | undefined;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        if (retryTimer) window.clearTimeout(retryTimer);
+        if (timeoutTimer) window.clearTimeout(timeoutTimer);
+        image.removeEventListener("load", onLoad);
+        image.removeEventListener("error", onError);
+        resolve();
+      };
+      const checkError = () => {
+        const currentSrc = image.getAttribute("src");
+        if (!currentSrc) return finish();
+        if (fallbackSrc && currentSrc === fallbackSrc && !image.complete) return;
+        if (!image.hidden && image.complete && image.naturalWidth > 0) return finish();
+        if (fallbackSrc && currentSrc === firstSrc && firstSrc !== fallbackSrc) return;
+        finish();
+      };
+      const onLoad = () => finish();
+      const onError = () => {
+        if (retryTimer) window.clearTimeout(retryTimer);
+        retryTimer = window.setTimeout(checkError, 200);
+      };
+      image.addEventListener("load", onLoad);
+      image.addEventListener("error", onError);
+      timeoutTimer = window.setTimeout(finish, 12000);
+      if (image.complete && image.naturalWidth > 0 && !image.hidden) finish();
+      else if (image.complete && image.naturalWidth === 0) onError();
+    });
+  }
+
+  function waitForAudioReady(media: Media | undefined): Promise<void> {
+    if (!media) return Promise.resolve();
+    if (media.kind === "embed") {
+      const embed = byId<HTMLIFrameElement>("media-embed");
+      if (!embed.getAttribute("src")) return Promise.resolve();
+      return new Promise((resolve) => {
+        let settled = false;
+        let timeoutTimer = 0;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timeoutTimer);
+          embed.removeEventListener("load", finish);
+          resolve();
+        };
+        embed.addEventListener("load", finish);
+        timeoutTimer = window.setTimeout(finish, 8000);
+      });
+    }
+    return new Promise((resolve) => {
+      let settled = false;
+      let timeoutTimer = 0;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeoutTimer);
+        audioPlayer.removeEventListener("loadedmetadata", finish);
+        audioPlayer.removeEventListener("error", finish);
+        resolve();
+      };
+      audioPlayer.addEventListener("loadedmetadata", finish);
+      audioPlayer.addEventListener("error", finish);
+      timeoutTimer = window.setTimeout(finish, 12000);
+      if (audioPlayer.readyState >= 1 || audioPlayer.error) finish();
+    });
+  }
+
+  async function revealApp(): Promise<void> {
+    const root = document.documentElement;
+    if (root.dataset.boot !== "loading") {
+      root.dataset.boot = "ready";
+      return;
+    }
+    try {
+      await Promise.all([
+        waitForImageReady(byId<HTMLImageElement>("card-cover")),
+        waitForAudioReady(parseMedia(values.audio)),
+      ]);
+    } finally {
+      root.dataset.boot = "ready";
+    }
+  }
+
+  readFromUrl();
+  syncForm();
+  applyI18n();
+  scheduleDriveAudioCheck(values.audio, true);
+  scheduleAudioLoadCheck(values.audio, true);
+  mode = fields.some((field) => values[field]) ? "card" : "landing";
+  render();
+  void revealApp();
+</script>
+</Base>

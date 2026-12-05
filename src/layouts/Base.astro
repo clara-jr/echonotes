@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "Echonotes", description = "Crea una cápsula musical para compartir una canción con dedicatoria." } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const keys = ["audio", "mp3", "src", "image", "img", "cover", "title", "author", "artist", "dedication", "message", "dedicatoria"];
+        const params = new URLSearchParams(window.location.search);
+        const hasCapsuleData = keys.some((key) => params.get(key)?.trim());
+        document.documentElement.dataset.boot = hasCapsuleData ? "loading" : "off";
+      })();
+    </script>
+    <noscript><style>.boot-loader{display:none!important}</style></noscript>
+  </head>
+  <body class="page-bg text-ink">
+    <a class="skip-link" href="#main-content" id="skip-link">Saltar al contenido</a>
+    <div class="boot-loader" aria-hidden="true">
+      <div class="boot-loader__inner">
+        <img class="boot-loader__logo" src="/logo.svg" alt="" width="74" height="53" />
+      </div>
+    </div>
+    <slot />
+  </body>
+</html>
