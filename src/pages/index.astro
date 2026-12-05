@@ -263,6 +263,8 @@ const base = import.meta.env.BASE_URL;
   let audioLoadToken = 0;
   let invalidCapsule = false;
   let urlPending = true;
+  let urlAvailable = false;
+  let urlUpdate: Promise<void> | undefined;
   let urlToken = 0;
   let loadToken = 0;
   const rawDeflateSupported = supportsRawDeflate();
@@ -487,19 +489,25 @@ const base = import.meta.env.BASE_URL;
     const snapshot = { ...values };
     const currentLang = lang;
     urlPending = true;
-    updateActionButtons();
-    void buildUrl(snapshot, currentLang).then((next) => {
+    urlUpdate = buildUrl(snapshot, currentLang).then((next) => {
       if (token !== urlToken) return;
       shareUrl.textContent = next;
       urlPending = false;
+      urlAvailable = true;
       if (writeHistory && next !== location.href) history.replaceState(null, "", next);
       updateActionButtons();
     }).catch((error: unknown) => {
       if (token !== urlToken) return;
       console.error("Could not build capsule URL", error);
-      urlPending = true;
+      urlPending = false;
+      urlAvailable = false;
       updateActionButtons();
     });
+  }
+
+  async function waitForCurrentUrl(): Promise<boolean> {
+    while (urlPending && urlUpdate) await urlUpdate;
+    return !urlPending && urlAvailable;
   }
 
   function linkError(el: HTMLInputElement, shown: boolean): void {
@@ -752,7 +760,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   function isUrlTooLong(): boolean {
-    return !urlPending && (shareUrl.textContent ?? "").length > MAX_URL_LENGTH;
+    return urlAvailable && (shareUrl.textContent ?? "").length > MAX_URL_LENGTH;
   }
 
   function hasInvalidUrl(): boolean {
@@ -768,7 +776,7 @@ const base = import.meta.env.BASE_URL;
     const invalidUrl = hasInvalidUrl();
     const checkingAudio = driveAudioStatus === "pending" || driveAudioStatus === "invalid" || audioLoadStatus === "pending" || audioLoadStatus === "invalid";
     document.querySelectorAll<HTMLButtonElement>("[data-requires-audio]").forEach((button) => {
-      button.disabled = !hasAudio || urlPending || tooLong || invalidUrl || checkingAudio;
+      button.disabled = !hasAudio || !urlAvailable || tooLong || invalidUrl || checkingAudio;
     });
     if (tooLong) {
       formStatus.textContent = t("errorUrlTooLong").replace("{max}", String(MAX_URL_LENGTH));
@@ -1011,6 +1019,24 @@ const base = import.meta.env.BASE_URL;
 
   async function copy(button: HTMLButtonElement, target: HTMLElement): Promise<void> {
     if (button.disabled) return;
+    if (target === shareUrl && urlPending && typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+      try {
+        const text = waitForCurrentUrl().then((ready) => {
+          if (!ready || !validateForm()) throw new Error("The share URL is not ready to copy");
+          return new Blob([(shareUrl.textContent ?? "").trim()], { type: "text/plain" });
+        });
+        await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
+        reportCopy(button, true);
+        return;
+      } catch (error) {
+        console.error("Could not copy capsule URL", error);
+      }
+      if (!await waitForCurrentUrl() || !validateForm()) return reportCopy(button, false);
+    } else if (target === shareUrl && urlPending && (!await waitForCurrentUrl() || !validateForm())) {
+      return;
+    } else if (target === shareUrl && !validateForm()) {
+      return;
+    }
     const text = target instanceof HTMLInputElement ? target.value : (target.textContent ?? "").trim();
     if (!text) return reportCopy(button, false);
     try {
@@ -1113,8 +1139,9 @@ const base = import.meta.env.BASE_URL;
     }
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!await waitForCurrentUrl()) return;
     for (const field of fields) {
       const input = form.elements.namedItem(field) as HTMLInputElement | HTMLTextAreaElement;
       values[field] = input.value.trim();
@@ -1190,6 +1217,8 @@ const base = import.meta.env.BASE_URL;
     const token = ++loadToken;
     urlToken++;
     urlPending = true;
+    urlAvailable = false;
+    urlUpdate = undefined;
     updateActionButtons();
     if (!await readFromUrl(token)) return;
     mode = fields.some((field) => values[field]) ? "card" : "landing";
