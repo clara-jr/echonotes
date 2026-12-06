@@ -45,5 +45,20 @@ const base = import.meta.env.BASE_URL;
       </div>
     </div>
     <slot />
+    <script>
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest<HTMLAnchorElement>("a.skip-link");
+        if (!link) return;
+        const href = link.getAttribute("href") ?? "";
+        if (!href.startsWith("#")) return;
+        const destination = document.getElementById(href.slice(1));
+        if (!destination) return;
+        event.preventDefault();
+        if (!destination.hasAttribute("tabindex")) destination.setAttribute("tabindex", "-1");
+        destination.focus({ preventScroll: true });
+        destination.scrollIntoView({ block: "start" });
+      });
+    </script>
   </body>
 </html>

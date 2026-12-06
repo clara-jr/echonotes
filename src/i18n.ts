@@ -1,3 +1,5 @@
+import { parseHash } from "./location-hash";
+
 export const languages = ["es", "ca", "en", "de"] as const;
 export type Lang = (typeof languages)[number];
 
@@ -19,7 +21,8 @@ export function normalizeLang(value: string | null | undefined): Lang | undefine
 }
 
 export function detectLang(): Lang {
-  const fromUrl = normalizeLang(new URLSearchParams(location.search).get("lang"));
+  const fromUrl = normalizeLang(parseHash(location.hash).get("lang"))
+    ?? normalizeLang(new URLSearchParams(location.search).get("lang"));
   if (fromUrl) return fromUrl;
   try {
     const saved = localStorage.getItem("echonotes-lang");
